@@ -15,10 +15,10 @@ mkdir -p "$OUT_DIR"
 python3 "$SCRIPT_DIR/daily_digest.py" "$DATE" --output "$OUT_DIR/$DATE.md"
 echo "digest written to $OUT_DIR/$DATE.md"
 
-# ---- 可选配方 1：用 Claude CLI 把原始简报润色成一段叙述 ----
-# claude -p "把 $OUT_DIR/$DATE.md 总结成今天的 5 条工作复盘" >> "$OUT_DIR/$DATE-report.md"
+# ---- 可选 1：推送到飞书/Slack/Discord（把简报直接发到群里）----
+# 飞书 webhook 怎么拿：群 → 设置 → 群机器人 → 添加「自定义机器人」→ 复制地址
+# python3 "$SCRIPT_DIR/notify.py" "$OUT_DIR/$DATE.md" \
+#   --feishu "https://open.feishu.cn/open-apis/bot/v2/hook/你的webhook"
 
-# ---- 可选配方 2：推送通知到你自己的 webhook（Slack / Discord / 飞书…）----
-# curl -s -X POST "$YOUR_WEBHOOK_URL" \
-#   -H "Content-Type: application/json" \
-#   -d "{\"text\": \"今天的工作简报好了：$OUT_DIR/$DATE.md\"}"
+# ---- 可选 2：用 Claude CLI 把原始简报润色成一段叙述 ----
+# claude -p "把 $OUT_DIR/$DATE.md 总结成今天的 5 条工作复盘" >> "$OUT_DIR/$DATE-report.md"

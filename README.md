@@ -58,7 +58,20 @@ python3 daily_digest.py --git-repo ~/code/myapp       # 顺带列出该 repo 当
 57 22 * * * /bin/bash ~/path/to/cron.example.sh
 ```
 
-它每晚把当天简报存成文件。里面还附了两段**可选**配方：用 Claude CLI 把简报润色成一段叙述、或推送到你自己的 Slack / Discord / 飞书 webhook。
+它每晚把当天简报存成文件。
+
+## 推送到飞书 / Slack / Discord（可选）
+
+想像作者一样让简报每天自动发到飞书群？用自带的 [`notify.py`](./notify.py)：
+
+```bash
+# 飞书 webhook 怎么拿：飞书群 → 设置 → 群机器人 → 添加「自定义机器人」→ 复制地址
+python3 notify.py today.md --feishu  "https://open.feishu.cn/open-apis/bot/v2/hook/xxxx"
+python3 notify.py today.md --slack   "https://hooks.slack.com/services/xxxx"
+python3 notify.py today.md --discord "https://discord.com/api/webhooks/xxxx"
+```
+
+把这行加进 `cron.example.sh`（里面已留好注释位置），就成了"每晚自动生成 + 推到群里"。
 
 ## 参数
 
