@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# 你本地生成的简报输出
+/claude-digests/
+*-raw.md
+
+# 系统
+.DS_Store
+*.log
