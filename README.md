@@ -20,6 +20,12 @@
 
 输出一份干净的 markdown 简报。**纯本地运行，零依赖，数据不出你的电脑。**
 
+## 前置要求
+
+- **[Claude Code](https://claude.com/claude-code)**：本工具读的是 Claude Code 的本地 session 日志（`~/.claude/projects/`）。你得装了 Claude Code 并用过，才有数据可读。
+- **Python 3**：macOS / Linux 一般自带。脚本零依赖，不用 `pip install` 任何东西。
+- **飞书 / Slack / Discord 推送**、**Claude CLI 润色**：都是**可选**，要用的话下面各有配置说明（webhook 怎么拿、命令怎么写）。
+
 ## 长什么样
 
 见 [`examples/sample-digest.md`](./examples/sample-digest.md)：
